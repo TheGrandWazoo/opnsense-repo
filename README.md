@@ -29,10 +29,12 @@ ever see releases. To test development builds:
 
 ```sh
 touch /usr/local/etc/pkg/KSA-devel.enable
+/usr/local/opnsense/scripts/firmware/repos/KSA.php
 ```
 
-and reinstall `os-ksa-repo` from the plugin page so the change is applied.
-Delete the file and reinstall again to leave. Development builds use the
+The second command applies the change: it is the bootstrap's script, which
+OPNsense also runs whenever it rewrites repository settings. To leave the
+devel track, delete the file and run the script again. Development builds use the
 same plugin name as releases (`os-sbc`) and a higher revision, so a firewall
 on the devel track always gets the newest build.
 
