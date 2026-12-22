@@ -19,6 +19,13 @@ def main(site: Path) -> int:
         pkgs = sorted(p.name for p in (track_dir / "All").glob("*.pkg"))
         items = "".join(f"<li><code>{html.escape(p)}</code></li>" for p in pkgs) or "<li><em>empty</em></li>"
         rows.append(f"<h3><code>{html.escape(rel)}</code></h3><ul>{items}</ul>")
+    # Each source repository publishes the source of what it builds (os-SBC:
+    # SOURCE.md and the deps release), so the source is offered from here too.
+    repos = sorted({s["repo"] for s in state.get("selected", [])})
+    sources = "".join(
+        f'<li><a href="https://github.com/{html.escape(r)}">{html.escape(r)}</a>: '
+        f'<a href="https://github.com/{html.escape(r)}/releases">releases</a> and the '
+        f'repository\'s <code>SOURCE.md</code></li>' for r in repos) or "<li><em>none</em></li>"
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KSA Technologies OPNsense package repository</title>
@@ -33,7 +40,11 @@ Source and documentation: <a href="https://github.com/TheGrandWazoo/opnsense-rep
 <p>Then refresh <b>System &gt; Firmware &gt; Plugins</b>.</p>
 <h2>Tracks</h2>
 {''.join(rows)}
-<p><small>{len(state.get('selected', []))} plugin package(s) from {len({s['repo'] for s in state.get('selected', [])})} source(s).</small></p>
+<h2>Source code</h2>
+<p>Every package here is built by one of these repositories, which publish its
+complete source next to the binaries, from the same build:</p>
+<ul>{sources}</ul>
+<p><small>{len(state.get('selected', []))} plugin package(s) from {len(repos)} source(s).</small></p>
 </body></html>
 """
     (site / "index.html").write_text(page)
