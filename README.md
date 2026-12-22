@@ -70,6 +70,15 @@ across a major version without someone choosing to (os-SBC ADR-SBC-0005).
 Priority is 5, below OPNsense's own repository (11) and other vendors, so
 this repository can never replace an OPNsense package.
 
+## Source code
+
+Each package is built by the repository listed in `sources.toml`, and that
+repository publishes its complete source next to the binaries. For os-sbc,
+Kamailio and rtpproxy, see os-SBC's
+[SOURCE.md](https://github.com/TheGrandWazoo/os-SBC/blob/next/SOURCE.md)
+and the `os-sbc-deps-source.tar` asset of its `deps` release. The site's
+index page links to every source repository.
+
 ## How publishing works
 
 ```
