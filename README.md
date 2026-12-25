@@ -17,10 +17,18 @@ From a shell on the firewall (console option 8, or SSH):
 pkg add https://thegrandwazoo.github.io/opnsense-repo/os-ksa-repo.pkg
 ```
 
-Then open **System > Firmware > Plugins**, find `os-ksa-repo` (shown as
-*misconfigured*: `pkg add` does not tell OPNsense it was chosen) and click
-**reinstall**. That registers it and records its repository. Then click
-**Check for updates** and install the plugin you want.
+**System > Firmware > Plugins** now lists `os-ksa-repo` as *misconfigured*:
+`pkg add` does not tell OPNsense it was chosen. On **System > Firmware >
+Status**, click **Resolve plugin conflicts** (next to Audit; it shows only
+while there is a conflict) and choose **Reset all local conflicts**. That
+registers it. Then click **Check for updates** and install the plugin you
+want.
+
+Don't use Reinstall for packages from this repository: OPNsense's
+Reinstall only fetches from OPNsense's own mirror, and reports done
+without reinstalling anything (opnsense/core#11521). To reinstall one,
+name the repository from a shell: `pkg install -f -r KSA os-sbc` (or
+`-r KSA-devel`).
 
 ### Development builds (opt-in)
 
